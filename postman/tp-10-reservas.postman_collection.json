@@ -1,0 +1,3191 @@
+{
+  "info": {
+    "name": "TP 10 - Reservas",
+    "description": "Consultas del TP 10: filtro por sala, orden, páginas y selección de campos, sin cambiar los documentos. Enviar cada solicitud de a una con \"Send\". Las variables idAna a idFabian ya tienen los IDs de la base reservas_salas_u10 cargada en las pruebas. Con otra base, enviar una sola vez la carpeta 1 y esas variables se actualizan solas. No repetir esa carpeta con datos ya cargados. Los resultados esperados corresponden a las seis reservas iniciales. Datos ficticios, sin secretos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "idAna",
+      "value": "6af22ad6457484bf15b9987b"
+    },
+    {
+      "key": "idBruno",
+      "value": "6af22ad6457484bf15b9987c"
+    },
+    {
+      "key": "idCarla",
+      "value": "6af22ad6457484bf15b9987d"
+    },
+    {
+      "key": "idDiego",
+      "value": "6af22ad6457484bf15b9987e"
+    },
+    {
+      "key": "idElena",
+      "value": "6af22ad6457484bf15b9987f"
+    },
+    {
+      "key": "idFabian",
+      "value": "6af22ad6457484bf15b99880"
+    },
+    {
+      "key": "idEjercicio",
+      "value": ""
+    },
+    {
+      "key": "idsAsc",
+      "value": ""
+    },
+    {
+      "key": "idsPagina1",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Cargar datos (solo con la base vacía)",
+      "item": [
+        {
+          "name": "POST Ana Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idAna\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b9987b"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987b\",\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Bruno Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Bruno Ejemplo\",\n  \"email\": \"bruno@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idBruno\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Bruno Ejemplo\",\n  \"email\": \"bruno@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b9987c"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987c\",\n  \"estudiante\": \"Bruno Ejemplo\",\n  \"email\": \"bruno@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Carla Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Carla Ejemplo\",\n  \"email\": \"carla@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idCarla\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Carla Ejemplo\",\n  \"email\": \"carla@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b9987d"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987d\",\n  \"estudiante\": \"Carla Ejemplo\",\n  \"email\": \"carla@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Diego Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Diego Ejemplo\",\n  \"email\": \"diego@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idDiego\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Diego Ejemplo\",\n  \"email\": \"diego@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b9987e"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987e\",\n  \"estudiante\": \"Diego Ejemplo\",\n  \"email\": \"diego@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 3,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Elena Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Elena Ejemplo\",\n  \"email\": \"elena@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idElena\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Elena Ejemplo\",\n  \"email\": \"elena@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b9987f"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987f\",\n  \"estudiante\": \"Elena Ejemplo\",\n  \"email\": \"elena@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST Fabian Ejemplo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Fabian Ejemplo\",\n  \"email\": \"fabian@example.com\",\n  \"sala\": \"Sala Multimedia\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.test(\"Estado pendiente por default\", () => pm.expect(pm.response.json().estado).to.eql(\"pendiente\"));",
+                  "pm.collectionVariables.set(\"idFabian\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada en la carga inicial",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Fabian Ejemplo\",\n  \"email\": \"fabian@example.com\",\n  \"sala\": \"Sala Multimedia\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Solo si la base está vacía. No repetir: cada envío crearía otra reserva."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22ad6457484bf15b99880"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b99880\",\n  \"estudiante\": \"Fabian Ejemplo\",\n  \"email\": \"fabian@example.com\",\n  \"sala\": \"Sala Multimedia\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. GET individual de los seis IDs",
+      "item": [
+        {
+          "name": "GET Ana",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idAna}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idAna}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Ana en Sala Norte\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Ana Ejemplo\", \"Sala Norte\", 2]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idAna}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idAna}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987b\",\n  \"estudiante\": \"Ana Ejemplo\",\n  \"email\": \"ana@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Bruno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idBruno}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idBruno}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Bruno en Sala Norte\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Bruno Ejemplo\", \"Sala Norte\", 1]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idBruno}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idBruno}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987c\",\n  \"estudiante\": \"Bruno Ejemplo\",\n  \"email\": \"bruno@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Carla",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idCarla}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idCarla}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Carla en Sala Norte\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Carla Ejemplo\", \"Sala Norte\", 2]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idCarla}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idCarla}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987d\",\n  \"estudiante\": \"Carla Ejemplo\",\n  \"email\": \"carla@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Diego",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idDiego}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idDiego}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Diego en Sala Norte\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Diego Ejemplo\", \"Sala Norte\", 3]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idDiego}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idDiego}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987e\",\n  \"estudiante\": \"Diego Ejemplo\",\n  \"email\": \"diego@example.com\",\n  \"sala\": \"Sala Norte\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 3,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Elena",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idElena}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idElena}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Elena en Sala Sur\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Elena Ejemplo\", \"Sala Sur\", 1]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idElena}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idElena}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b9987f\",\n  \"estudiante\": \"Elena Ejemplo\",\n  \"email\": \"elena@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 1,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET Fabian",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idFabian}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idFabian}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Es Fabian en Sala Multimedia\", () => pm.expect([r.estudiante, r.sala, r.personas]).to.eql([\"Fabian Ejemplo\", \"Sala Multimedia\", 4]));",
+                  "pm.test(\"Sin envoltorio de listado\", () => pm.expect(r).to.not.have.property(\"datos\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idFabian}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idFabian}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22ad6457484bf15b99880\",\n  \"estudiante\": \"Fabian Ejemplo\",\n  \"email\": \"fabian@example.com\",\n  \"sala\": \"Sala Multimedia\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Filtro por sala",
+      "item": [
+        {
+          "name": "Sin Params activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Con los datos iniciales. Si una escritura cambió la cantidad, registrar el nuevo total."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 2 reservas\", () => pm.expect(r.datos).to.have.lengthOf(2));",
+                  "pm.test(\"pagina 1, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 2]));",
+                  "pm.test(\"total 6, paginas 3\", () => pm.expect([r.total, r.paginas]).to.eql([6, 3]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "description": "Con los datos iniciales. Si una escritura cambió la cantidad, registrar el nuevo total."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 2,\n  \"total\": 6,\n  \"paginas\": 3\n}"
+            }
+          ]
+        },
+        {
+          "name": "sala=Sala Norte",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 2 reservas\", () => pm.expect(r.datos).to.have.lengthOf(2));",
+                  "pm.test(\"pagina 1, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 2]));",
+                  "pm.test(\"total 4, paginas 2\", () => pm.expect([r.total, r.paginas]).to.eql([4, 2]));",
+                  "pm.test(\"Todas son de Sala Norte\", () => r.datos.forEach((d) => pm.expect(d.sala).to.eql(\"Sala Norte\")));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 2,\n  \"total\": 4,\n  \"paginas\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "sala=Sala inexistente (200, datos vacío)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala inexistente",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala inexistente"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 0 reservas\", () => pm.expect(r.datos).to.have.lengthOf(0));",
+                  "pm.test(\"pagina 1, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 2]));",
+                  "pm.test(\"total 0, paginas 0\", () => pm.expect([r.total, r.paginas]).to.eql([0, 0]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala inexistente",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala inexistente"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [],\n  \"pagina\": 1,\n  \"limite\": 2,\n  \"total\": 0,\n  \"paginas\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "sala vacía (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El texto de sala debe tener contenido.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "sala repetida (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&sala=Sala Sur",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "sala",
+                  "value": "Sala Sur"
+                }
+              ]
+            },
+            "description": "Dos filas sala activas."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&sala=Sala Sur",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "sala",
+                      "value": "Sala Sur"
+                    }
+                  ]
+                },
+                "description": "Dos filas sala activas."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El texto de sala debe tener contenido.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Nombre desconocido campo=personas (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?campo=personas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "campo",
+                  "value": "personas"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?campo=personas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "campo",
+                      "value": "personas"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Parámetro no permitido.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Orden",
+      "item": [
+        {
+          "name": "Sala Norte personas-asc (1, 2, 2, 3)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&limite=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "limite",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "limite 4 para ver las cuatro en una sola respuesta."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Personas 1, 2, 2 y 3\", () => pm.expect(r.datos.map((d) => d.personas)).to.eql([1, 2, 2, 3]));",
+                  "pm.collectionVariables.set(\"idsAsc\", JSON.stringify(r.datos.map((d) => d.id).sort()));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&limite=4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "orden",
+                      "value": "personas-asc"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "4"
+                    }
+                  ]
+                },
+                "description": "limite 4 para ver las cuatro en una sola respuesta."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987d\",\n      \"estudiante\": \"Carla Ejemplo\",\n      \"email\": \"carla@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987e\",\n      \"estudiante\": \"Diego Ejemplo\",\n      \"email\": \"diego@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 3,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 4,\n  \"total\": 4,\n  \"paginas\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sala Norte personas-desc (3, 2, 2, 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-desc&limite=4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-desc"
+                },
+                {
+                  "key": "limite",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Personas 3, 2, 2 y 1\", () => pm.expect(r.datos.map((d) => d.personas)).to.eql([3, 2, 2, 1]));",
+                  "pm.test(\"Los IDs son los mismos que en asc\", () => pm.expect(r.datos.map((d) => d.id).sort()).to.eql(JSON.parse(pm.collectionVariables.get(\"idsAsc\"))));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-desc&limite=4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "orden",
+                      "value": "personas-desc"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "4"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987e\",\n      \"estudiante\": \"Diego Ejemplo\",\n      \"email\": \"diego@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 3,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987d\",\n      \"estudiante\": \"Carla Ejemplo\",\n      \"email\": \"carla@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 4,\n  \"total\": 4,\n  \"paginas\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "orden=estudiante",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?orden=estudiante&limite=6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "estudiante"
+                },
+                {
+                  "key": "limite",
+                  "value": "6"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const nombres = pm.response.json().datos.map((d) => d.estudiante);",
+                  "pm.test(\"Ordenado por estudiante\", () => pm.expect(nombres).to.eql([...nombres].sort()));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?orden=estudiante&limite=6",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "orden",
+                      "value": "estudiante"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "6"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987d\",\n      \"estudiante\": \"Carla Ejemplo\",\n      \"email\": \"carla@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987e\",\n      \"estudiante\": \"Diego Ejemplo\",\n      \"email\": \"diego@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 3,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987f\",\n      \"estudiante\": \"Elena Ejemplo\",\n      \"email\": \"elena@example.com\",\n      \"sala\": \"Sala Sur\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b99880\",\n      \"estudiante\": \"Fabian Ejemplo\",\n      \"email\": \"fabian@example.com\",\n      \"sala\": \"Sala Multimedia\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 4,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 6,\n  \"total\": 6,\n  \"paginas\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "orden=otro (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?orden=otro",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "otro"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?orden=otro",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "orden",
+                      "value": "otro"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Orden no permitido.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Páginas",
+      "item": [
+        {
+          "name": "Sala Norte, personas-asc, pagina 1, limite 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&pagina=1&limite=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Registrar los IDs. No escribir entre esta solicitud y la siguiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 2 reservas\", () => pm.expect(r.datos).to.have.lengthOf(2));",
+                  "pm.test(\"pagina 1, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 2]));",
+                  "pm.test(\"total 4, paginas 2\", () => pm.expect([r.total, r.paginas]).to.eql([4, 2]));",
+                  "pm.collectionVariables.set(\"idsPagina1\", JSON.stringify(r.datos.map((d) => d.id)));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&pagina=1&limite=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "orden",
+                      "value": "personas-asc"
+                    },
+                    {
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Registrar los IDs. No escribir entre esta solicitud y la siguiente."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 2,\n  \"total\": 4,\n  \"paginas\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Igual, pagina 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&pagina=2&limite=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "orden",
+                  "value": "personas-asc"
+                },
+                {
+                  "key": "pagina",
+                  "value": "2"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 2 reservas\", () => pm.expect(r.datos).to.have.lengthOf(2));",
+                  "pm.test(\"pagina 2, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([2, 2]));",
+                  "pm.test(\"total 4, paginas 2\", () => pm.expect([r.total, r.paginas]).to.eql([4, 2]));",
+                  "const anteriores = JSON.parse(pm.collectionVariables.get(\"idsPagina1\"));",
+                  "pm.test(\"Son otras dos reservas\", () => r.datos.forEach((d) => pm.expect(anteriores).to.not.include(d.id)));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&orden=personas-asc&pagina=2&limite=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "orden",
+                      "value": "personas-asc"
+                    },
+                    {
+                      "key": "pagina",
+                      "value": "2"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987d\",\n      \"estudiante\": \"Carla Ejemplo\",\n      \"email\": \"carla@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987e\",\n      \"estudiante\": \"Diego Ejemplo\",\n      \"email\": \"diego@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 3,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 2,\n  \"limite\": 2,\n  \"total\": 4,\n  \"paginas\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "Sala Norte, pagina 3, limite 2 (datos vacío)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&pagina=3&limite=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "sala",
+                  "value": "Sala Norte"
+                },
+                {
+                  "key": "pagina",
+                  "value": "3"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Una página fuera de resultados responde 200; pagina no se ajusta a la última."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 0 reservas\", () => pm.expect(r.datos).to.have.lengthOf(0));",
+                  "pm.test(\"pagina 3, limite 2\", () => pm.expect([r.pagina, r.limite]).to.eql([3, 2]));",
+                  "pm.test(\"total 4, paginas 2\", () => pm.expect([r.total, r.paginas]).to.eql([4, 2]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?sala=Sala Norte&pagina=3&limite=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "sala",
+                      "value": "Sala Norte"
+                    },
+                    {
+                      "key": "pagina",
+                      "value": "3"
+                    },
+                    {
+                      "key": "limite",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Una página fuera de resultados responde 200; pagina no se ajusta a la última."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [],\n  \"pagina\": 3,\n  \"limite\": 2,\n  \"total\": 4,\n  \"paginas\": 2\n}"
+            }
+          ]
+        },
+        {
+          "name": "pagina=0 (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?pagina=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?pagina=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "pagina",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"La página debe ser un entero entre 1 y 1000.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "pagina=1.5 (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?pagina=1.5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "1.5"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?pagina=1.5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "pagina",
+                      "value": "1.5"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"La página debe ser un entero entre 1 y 1000.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "limite=21 (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?limite=21",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "21"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?limite=21",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "limite",
+                      "value": "21"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"El límite debe ser un entero entre 1 y 20.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Dos filas pagina activas (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?pagina=1&pagina=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "key": "pagina",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?pagina=1&pagina=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "pagina",
+                      "value": "1"
+                    },
+                    {
+                      "key": "pagina",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Enviar una sola página.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Campos de la consulta",
+      "item": [
+        {
+          "name": "Listado completo: campos de cada reserva",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?limite=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"El listado expone solo cinco claves\", () => pm.expect(Object.keys(r).sort()).to.eql([\"datos\", \"limite\", \"pagina\", \"paginas\", \"total\"]));",
+                  "const publicas = [\"email\", \"estado\", \"estudiante\", \"fecha\", \"id\", \"personas\", \"sala\", \"turno\"];",
+                  "pm.test(\"Cada reserva tiene id y los siete campos\", () => r.datos.forEach((d) => pm.expect(Object.keys(d).sort()).to.eql(publicas)));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?limite=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "limite",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987c\",\n      \"estudiante\": \"Bruno Ejemplo\",\n      \"email\": \"bruno@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987d\",\n      \"estudiante\": \"Carla Ejemplo\",\n      \"email\": \"carla@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987e\",\n      \"estudiante\": \"Diego Ejemplo\",\n      \"email\": \"diego@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 3,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b9987f\",\n      \"estudiante\": \"Elena Ejemplo\",\n      \"email\": \"elena@example.com\",\n      \"sala\": \"Sala Sur\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 1,\n      \"estado\": \"pendiente\"\n    },\n    {\n      \"id\": \"6af22ad6457484bf15b99880\",\n      \"estudiante\": \"Fabian Ejemplo\",\n      \"email\": \"fabian@example.com\",\n      \"sala\": \"Sala Multimedia\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 4,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 20,\n  \"total\": 6,\n  \"paginas\": 1\n}"
+            }
+          ]
+        },
+        {
+          "name": "select=email (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?select=email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "select",
+                  "value": "email"
+                }
+              ]
+            },
+            "description": "El cliente no puede elegir campos."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Responde JSON con error\", () => pm.expect(pm.response.json()).to.have.property(\"error\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 400",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?select=email",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "select",
+                      "value": "email"
+                    }
+                  ]
+                },
+                "description": "El cliente no puede elegir campos."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Parámetro no permitido.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. CRUD heredado (datos de ejercicio)",
+      "item": [
+        {
+          "name": "POST reserva de ejercicio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Una séptima reserva, que se elimina al final de esta carpeta."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Tiene Location\", () => pm.response.to.have.header(\"Location\"));",
+                  "pm.collectionVariables.set(\"idEjercicio\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 201",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Una séptima reserva, que se elimina al final de esta carpeta."
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Location",
+                  "value": "/api/reservas/6af22c1e50316563f3c4ecd7"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22c1e50316563f3c4ecd7\",\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 2,\n  \"estado\": \"pendiente\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Total con la reserva de ejercicio (7)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?limite=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 1 reservas\", () => pm.expect(r.datos).to.have.lengthOf(1));",
+                  "pm.test(\"pagina 1, limite 1\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 1]));",
+                  "pm.test(\"total 7, paginas 7\", () => pm.expect([r.total, r.paginas]).to.eql([7, 7]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?limite=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "limite",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 1,\n  \"total\": 7,\n  \"paginas\": 7\n}"
+            }
+          ]
+        },
+        {
+          "name": "PUT reserva de ejercicio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idEjercicio}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4,\n  \"estado\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Mismo id y confirmada\", () => pm.expect([r.id, r.estado]).to.eql([pm.collectionVariables.get(\"idEjercicio\"), \"confirmada\"]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idEjercicio}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4,\n  \"estado\": \"confirmada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22c1e50316563f3c4ecd7\",\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 4,\n  \"estado\": \"confirmada\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "PATCH personas 3",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idEjercicio}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personas\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Personas 3 y estado conservado\", () => pm.expect([r.personas, r.estado]).to.eql([3, \"confirmada\"]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idEjercicio}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"personas\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"6af22c1e50316563f3c4ecd7\",\n  \"estudiante\": \"Prueba Crud\",\n  \"email\": \"prueba@example.com\",\n  \"sala\": \"Sala Sur\",\n  \"fecha\": \"2026-10-28\",\n  \"turno\": \"Mañana\",\n  \"personas\": 3,\n  \"estado\": \"confirmada\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE reserva de ejercicio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idEjercicio}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Sin cuerpo\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 204",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idEjercicio}}"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "GET después de eliminar (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{idEjercicio}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 404",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas/{{idEjercicio}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas",
+                    "{{idEjercicio}}"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Reserva no encontrada.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Total de vuelta en 6",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservas?limite=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trae 1 reservas\", () => pm.expect(r.datos).to.have.lengthOf(1));",
+                  "pm.test(\"pagina 1, limite 1\", () => pm.expect([r.pagina, r.limite]).to.eql([1, 1]));",
+                  "pm.test(\"total 6, paginas 6\", () => pm.expect([r.total, r.paginas]).to.eql([6, 6]));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/reservas?limite=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reservas"
+                  ],
+                  "query": [
+                    {
+                      "key": "limite",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"datos\": [\n    {\n      \"id\": \"6af22ad6457484bf15b9987b\",\n      \"estudiante\": \"Ana Ejemplo\",\n      \"email\": \"ana@example.com\",\n      \"sala\": \"Sala Norte\",\n      \"fecha\": \"2026-10-28\",\n      \"turno\": \"Mañana\",\n      \"personas\": 2,\n      \"estado\": \"pendiente\"\n    }\n  ],\n  \"pagina\": 1,\n  \"limite\": 1,\n  \"total\": 6,\n  \"paginas\": 6\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Continuidad",
+      "item": [
+        {
+          "name": "GET /estado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "estado"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Total global 6\", () => pm.expect(pm.response.json().reservas).to.eql(6));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/estado",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "estado"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"servicio\": \"activo\",\n  \"reservas\": 6,\n  \"solicitudId\": \"BIB-0033\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /reservas (HTML sin paginar)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Es HTML\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/html\"));",
+                  "pm.test(\"Muestra las seis\", () => [\"Ana\", \"Bruno\", \"Carla\", \"Diego\", \"Elena\", \"Fabian\"].forEach((n) => pm.expect(pm.response.text()).to.include(`${n} Ejemplo`)));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Respuesta observada: 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "html",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/html; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "<!doctype html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>\n        Listado de reservas | Salas de Estudio\n    </title>\n    <link rel=\"stylesheet\" href=\"/css/estilos.css\">\n    <script src=\"/js/app.js\" defer></script>\n</head>\n<body>\n    <header class=\"encabezado\">\n    <a class=\"marca\" href=\"/\">\n        <img src=\"/img/sala.svg\" alt=\"\" width=\"40\" height=\"40\">\n        <span>Salas de Estudio</span>\n    </a>\n    <nav aria-label=\"Navegación principal\">\n        <a href=\"/\">Inicio</a>\n        <a href=\"/reservas\">Reservas</a>\n        <a href=\"/reservas/nueva\">Nueva Reserva</a>\n        <a href=\"/estado\">Estado API</a>\n    </nav>\n</header>\n        <main class=\"contenedor\">\n            <header class=\"cabecera-pagina\">\n    <div>\n        <p class=\"etiqueta\">\n            Reservas de salas\n        </p>\n        <h1>\n            Listado de reservas\n        </h1>\n    </div>\n    <a class=\"boton\" href=\"/reservas/nueva\">Nueva Reserva</a>\n</header>\n\n\n        <section class=\"grilla\" aria-label=\"Lista de reservas\">\n            \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Norte\n                    </p>\n                    <h2>\n                        Ana Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        2\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b9987b\">Ver detalle</a>\n                </article>\n                \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Norte\n                    </p>\n                    <h2>\n                        Bruno Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        1\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b9987c\">Ver detalle</a>\n                </article>\n                \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Norte\n                    </p>\n                    <h2>\n                        Carla Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        2\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b9987d\">Ver detalle</a>\n                </article>\n                \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Norte\n                    </p>\n                    <h2>\n                        Diego Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        3\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b9987e\">Ver detalle</a>\n                </article>\n                \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Sur\n                    </p>\n                    <h2>\n                        Elena Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        1\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b9987f\">Ver detalle</a>\n                </article>\n                \n                <article class=\"tarjeta\">\n                    <p class=\"etiqueta\">\n                        Sala Multimedia\n                    </p>\n                    <h2>\n                        Fabian Ejemplo\n                    </h2>\n                    <p><strong>Fecha:</strong>\n                        2026-10-28 (Mañana)\n                    </p>\n                    <p><strong>Personas:</strong>\n                        4\n                    </p>\n                    <a href=\"/reservas/6af22ad6457484bf15b99880\">Ver detalle</a>\n                </article>\n                \n        </section>\n        \n        </main>\n        <footer class=\"pie\">\n    <p>Laura Ivanna Toloza &mdash; TP10 Consultas con MongoDB</p>\n    <p><small>Solicitud ID: <strong>\n                BIB-0034\n            </strong></small></p>\n</footer>\n</body>\n</html>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

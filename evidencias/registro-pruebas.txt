@@ -1,0 +1,827 @@
+Registro de pruebas - TP 10 Reservas de salas (consultas con MongoDB)
+Fecha: 09/11/2026
+Servidor: node --env-file=.env src/index.js  (http://localhost:3000)
+Base: reservas_salas_u10 / colección reservas (MongoDB Atlas Free M0)
+Datos ficticios. Sin URI ni credenciales.
+El código se amplió en el orden de la consigna y cada etapa se probó antes de
+pasar a la siguiente: por eso las secciones B y C responden con arreglo y las
+siguientes con el objeto paginado. Las secciones F a J usan el código final.
+Cada línea que empieza con ¿ compara lo observado con lo esperado.
+
+==============================================================================
+A. Preparar la base: reservas_salas_u10 vacía y seis POST separados (código del TP 09)
+==============================================================================
+    consola> Aplicación disponible en http://localhost:3000
+
+[1] GET http://localhost:3000/api/reservas   (listado inicial: tiene que estar vacío antes de cargar)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 0: 
+    ¿La base empieza vacía? sí
+
+[2] GET http://localhost:3000/estado   (/estado antes de cargar)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"servicio":"activo","reservas":0,"solicitudId":"BIB-0002"}
+    ¿/estado informa 0 reservas? sí
+
+[3] POST http://localhost:3000/api/reservas   (Ana Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b9987b
+    Respuesta: {"id":"6af22ad6457484bf15b9987b","estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[4] POST http://localhost:3000/api/reservas   (Bruno Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Bruno Ejemplo","email":"bruno@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":1}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b9987c
+    Respuesta: {"id":"6af22ad6457484bf15b9987c","estudiante":"Bruno Ejemplo","email":"bruno@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[5] POST http://localhost:3000/api/reservas   (Carla Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Carla Ejemplo","email":"carla@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b9987d
+    Respuesta: {"id":"6af22ad6457484bf15b9987d","estudiante":"Carla Ejemplo","email":"carla@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[6] POST http://localhost:3000/api/reservas   (Diego Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Diego Ejemplo","email":"diego@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":3}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b9987e
+    Respuesta: {"id":"6af22ad6457484bf15b9987e","estudiante":"Diego Ejemplo","email":"diego@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":3,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[7] POST http://localhost:3000/api/reservas   (Elena Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Elena Ejemplo","email":"elena@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":1}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b9987f
+    Respuesta: {"id":"6af22ad6457484bf15b9987f","estudiante":"Elena Ejemplo","email":"elena@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[8] POST http://localhost:3000/api/reservas   (Fabian Ejemplo: POST separado, enviado una sola vez)
+    Content-Type: application/json
+    Body: {"estudiante":"Fabian Ejemplo","email":"fabian@example.com","sala":"Sala Multimedia","fecha":"2026-10-28","turno":"Mañana","personas":4}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22ad6457484bf15b99880
+    Respuesta: {"id":"6af22ad6457484bf15b99880","estudiante":"Fabian Ejemplo","email":"fabian@example.com","sala":"Sala Multimedia","fecha":"2026-10-28","turno":"Mañana","personas":4,"estado":"pendiente"}
+    ¿Responde 201? sí
+    ¿Location apunta a su id? sí
+    ¿Estado queda pendiente sin enviarlo? sí
+
+[9] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987b   (GET individual de Ana Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987b","estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[10] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987c   (GET individual de Bruno Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987c","estudiante":"Bruno Ejemplo","email":"bruno@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[11] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987d   (GET individual de Carla Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987d","estudiante":"Carla Ejemplo","email":"carla@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[12] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987e   (GET individual de Diego Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987e","estudiante":"Diego Ejemplo","email":"diego@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":3,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[13] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987f   (GET individual de Elena Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987f","estudiante":"Elena Ejemplo","email":"elena@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[14] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b99880   (GET individual de Fabian Ejemplo)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b99880","estudiante":"Fabian Ejemplo","email":"fabian@example.com","sala":"Sala Multimedia","fecha":"2026-10-28","turno":"Mañana","personas":4,"estado":"pendiente"}
+    ¿Responde 200 con el mismo recurso? sí
+
+[15] GET http://localhost:3000/api/reservas   (listado después de los seis POST)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 6: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Hay seis reservas? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+
+==============================================================================
+B. Paso 1: filtrar por sala
+==============================================================================
+    consola> Aplicación disponible en http://localhost:3000
+
+[16] GET http://localhost:3000/api/reservas   (sin Params: consultar sin filtro)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 6: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Responde 200 y arreglo de seis? sí
+
+[17] GET http://localhost:3000/api/reservas?sala=Sala%20Norte   (sala=Sala Norte)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 4: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Responde 200 y arreglo de cuatro? sí
+    ¿Todas son de Sala Norte? sí
+
+[18] GET http://localhost:3000/api/reservas?sala=Sala%20Sur   (sala=Sala Sur)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 1: 987f Elena Ejemplo (1)
+    ¿Arreglo de una? sí
+
+[19] GET http://localhost:3000/api/reservas?sala=Sala%20Multimedia   (sala=Sala Multimedia)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 1: 9880 Fabian Ejemplo (4)
+    ¿Arreglo de una? sí
+
+[20] GET http://localhost:3000/api/reservas?sala=Sala%20inexistente   (sala=Sala inexistente)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 0: 
+    ¿Responde 200 y arreglo vacío? sí
+
+[21] GET http://localhost:3000/api/reservas?sala=%20%20Sala%20Norte%20%20   (sala con espacios alrededor: se recorta)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 4: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Recorta y encuentra las cuatro? sí
+
+[22] GET http://localhost:3000/api/reservas?sala=Norte   (sala=Norte: igualdad exacta, no búsqueda por fragmentos)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 0: 
+    ¿Responde 200 y arreglo vacío? sí
+
+[23] GET http://localhost:3000/api/reservas?sala=   (sala vacía)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[24] GET http://localhost:3000/api/reservas?sala=%20%20%20   (sala solo con espacios)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[25] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&sala=Sala%20Sur   (sala repetida (dos filas activas))
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[26] GET http://localhost:3000/api/reservas?campo=personas   (nombre desconocido)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[27] GET http://localhost:3000/api/reservas?orden=personas-asc   (orden todavía no se acepta en esta etapa)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[28] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987f   (Elena no aparece en el filtro Sala Norte: sigue guardada)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987f","estudiante":"Elena Ejemplo","email":"elena@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"}
+    ¿Sigue existiendo? sí
+
+[29] GET http://localhost:3000/api/reservas   (sin Params otra vez: vuelven las seis)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 6: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Mismos seis IDs? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+
+==============================================================================
+C. Paso 2: agregar el orden
+==============================================================================
+    consola> Aplicación disponible en http://localhost:3000
+
+[30] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc   (Sala Norte con personas-asc)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 4: 987c Bruno Ejemplo (1) | 987b Ana Ejemplo (2) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Personas 1, 2, 2 y 3? sí
+
+[31] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-desc   (Sala Norte con personas-desc)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 4: 987e Diego Ejemplo (3) | 987b Ana Ejemplo (2) | 987d Carla Ejemplo (2) | 987c Bruno Ejemplo (1)
+    ¿Personas 3, 2, 2 y 1? sí
+    ¿Los IDs son los mismos? sí
+    ¿En el empate decide _id ascendente, en los dos sentidos? sí
+
+[32] GET http://localhost:3000/api/reservas?orden=estudiante   (orden=estudiante)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 6: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Ordenado por estudiante? sí
+
+[33] GET http://localhost:3000/api/reservas   (sin orden: estudiante es el predeterminado)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: arreglo de 6: 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Mismo orden que orden=estudiante? sí
+
+[34] GET http://localhost:3000/api/reservas?orden=otro   (orden desconocido)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[35] GET http://localhost:3000/api/reservas?orden=   (orden vacío)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[36] GET http://localhost:3000/api/reservas?orden=constructor   (orden=constructor)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[37] GET http://localhost:3000/api/reservas?orden=personas-asc&orden=personas-desc   (orden repetido)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[38] GET http://localhost:3000/api/reservas?pagina=1   (pagina todavía no se acepta en esta etapa)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+
+==============================================================================
+D. Paso 3: agregar páginas
+==============================================================================
+    consola> Aplicación disponible en http://localhost:3000
+
+[39] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc&pagina=1&limite=2   (fila principal de la consigna, pagina 1)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":4,"paginas":2}
+    datos (2): 987c Bruno Ejemplo (1) | 987b Ana Ejemplo (2)
+    ¿200, dos reservas, total 4, paginas 2? sí
+
+[40] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc&pagina=2&limite=2   (cambia solo pagina a 2)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":2,"limite":2,"total":4,"paginas":2}
+    datos (2): 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Otras dos reservas, mismos total y paginas? sí
+    ¿Las dos páginas no se pisan? sí
+    ¿Personas 1, 2, 2 y 3 entre las dos páginas? sí
+
+[41] GET http://localhost:3000/api/reservas   (sin Params activos)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":6,"paginas":3}
+    datos (2): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1)
+    ¿2 reservas, pagina 1, limite 2, total 6, paginas 3? sí
+    ¿Expone únicamente datos, pagina, limite, total y paginas? sí
+
+[42] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&pagina=3&limite=2   (Sala Norte, pagina 3, limite 2: página fuera de resultados)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":3,"limite":2,"total":4,"paginas":2}
+    datos (0): 
+    ¿200, datos vacío, total 4, paginas 2, sin ajustar pagina? sí
+
+[43] GET http://localhost:3000/api/reservas?sala=Sala%20inexistente   (sala inexistente)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":0,"paginas":0}
+    datos (0): 
+    ¿200, datos vacío, total 0, paginas 0? sí
+
+[44] GET http://localhost:3000/api/reservas?pagina=0   (pagina=0)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[45] GET http://localhost:3000/api/reservas?pagina=1.5   (pagina=1.5)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[46] GET http://localhost:3000/api/reservas?limite=21   (limite=21)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El limite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[47] GET http://localhost:3000/api/reservas?pagina=1&pagina=2   (dos filas pagina activas)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Enviar una sola pagina."}
+    ¿Responde 400 en JSON? sí
+
+[48] GET http://localhost:3000/api/reservas?limite=1&limite=2   (dos filas limite activas)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Enviar un solo limite."}
+    ¿Responde 400 en JSON? sí
+
+[49] GET http://localhost:3000/api/reservas?sala=   (sala vacía)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[50] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&sala=Sala%20Sur   (sala repetida)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[51] GET http://localhost:3000/api/reservas?orden=otro   (orden=otro)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[52] GET http://localhost:3000/api/reservas?select=email   (select=email: el cliente no elige campos)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[53] GET http://localhost:3000/api/reservas?pagina=-1   (pagina negativa)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[54] GET http://localhost:3000/api/reservas?pagina=1001   (pagina=1001, fuera de rango)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[55] GET http://localhost:3000/api/reservas?pagina=abc   (pagina=abc (NaN))
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[56] GET http://localhost:3000/api/reservas?pagina=   (pagina vacía (Number da 0))
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La pagina debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[57] GET http://localhost:3000/api/reservas?limite=0   (limite=0)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El limite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[58] GET http://localhost:3000/api/reservas?limite=2.5   (limite=2.5)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El limite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[59] GET http://localhost:3000/api/reservas?limite=   (limite vacío)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El limite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[60] GET http://localhost:3000/api/reservas?pagina=1000&limite=20   (topes admitidos: pagina 1000 y limite 20)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1000,"limite":20,"total":6,"paginas":1}
+    datos (0): 
+    ¿200 con datos vacío y pagina sin ajustar? sí
+
+[61] GET http://localhost:3000/api/reservas?limite=20   (limite=20: entran las seis)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":20,"total":6,"paginas":1}
+    datos (6): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Seis reservas y una sola página? sí
+
+[62] GET http://localhost:3000/api/reservas?pagina=1&limite=2   (recorrido completo, pagina 1)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":6,"paginas":3}
+    datos (2): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1)
+
+[63] GET http://localhost:3000/api/reservas?pagina=2&limite=2   (recorrido completo, pagina 2)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":2,"limite":2,"total":6,"paginas":3}
+    datos (2): 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+
+[64] GET http://localhost:3000/api/reservas?pagina=3&limite=2   (recorrido completo, pagina 3)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":3,"limite":2,"total":6,"paginas":3}
+    datos (2): 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Las tres páginas cubren las seis reservas, sin repetir? sí
+
+[65] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987b   (GET individual: su contrato no cambia)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987b","estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Sigue siendo la reserva sola, sin envoltorio? sí
+
+[66] GET http://localhost:3000/estado   (/estado conserva el total global)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"servicio":"activo","reservas":6,"solicitudId":"BIB-0028"}
+    ¿/estado informa 6? sí
+
+[67] GET http://localhost:3000/reservas   (listado HTML: sigue usando listar, sin paginar)
+    Estado: 200   Content-Type respuesta: text/html
+    ¿El HTML muestra las seis? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+
+==============================================================================
+E. Paso 4: elegir los campos de la consulta
+==============================================================================
+    consola> Aplicación disponible en http://localhost:3000
+
+[68] GET http://localhost:3000/api/reservas?limite=20   (listado completo: revisar los campos de cada reserva)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"datos":[{"id":"6af22ad6457484bf15b9987b","estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"},{"id":"6af22ad6457484bf15b9987c","estudiante":"Bruno Ejemplo","email":"bruno@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"},{"id":"6af22ad6457484bf15b9987d","estudiante":"Carla Ejemplo","email":"carla@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"},{"id":"6af22ad6457484bf15b9987e","estudiante":"Diego Ejemplo","email":"diego@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":3,"estado":"pendiente"},{"id":"6af22ad6457484bf15b9987f","estudiante":"Elena Ejemplo","email":"elena@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":1,"estado":"pendiente"},{"id":"6af22ad6457484bf15b99880","estudiante":"Fabian Ejemplo","email":"fabian@example.com","sala":"Sala Multimedia","fecha":"2026-10-28","turno":"Mañana","personas":4,"estado":"pendiente"}],"pagina":1,"limite":20,"total":6,"paginas":1}
+    ¿Cada reserva tiene exactamente id y los siete campos públicos? sí
+    ¿No se expone _id ni __v? sí
+
+[69] GET http://localhost:3000/api/reservas?select=email   (select=email: el cliente no elige campos)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[70] GET http://localhost:3000/api/reservas?campos=email   (campos=email)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+    consola> Aplicación disponible en http://localhost:3000
+
+    Foto inicial por API: total 6
+
+==============================================================================
+F. Matriz completa de la consigna, con el código final
+==============================================================================
+
+[71] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc&pagina=1&limite=2   (fila principal de la consigna, pagina 1)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":4,"paginas":2}
+    datos (2): 987c Bruno Ejemplo (1) | 987b Ana Ejemplo (2)
+    ¿200, dos reservas, total 4, paginas 2? sí
+
+[72] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc&pagina=2&limite=2   (cambia solo pagina a 2)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":2,"limite":2,"total":4,"paginas":2}
+    datos (2): 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Otras dos reservas, mismos total y paginas? sí
+    ¿Las dos páginas no se pisan? sí
+    ¿Personas 1, 2, 2 y 3 entre las dos páginas? sí
+
+[73] GET http://localhost:3000/api/reservas   (sin Params activos)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":6,"paginas":3}
+    datos (2): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1)
+    ¿2 reservas, pagina 1, limite 2, total 6, paginas 3? sí
+    ¿Expone únicamente datos, pagina, limite, total y paginas? sí
+
+[74] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&pagina=3&limite=2   (Sala Norte, pagina 3, limite 2: página fuera de resultados)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":3,"limite":2,"total":4,"paginas":2}
+    datos (0): 
+    ¿200, datos vacío, total 4, paginas 2, sin ajustar pagina? sí
+
+[75] GET http://localhost:3000/api/reservas?sala=Sala%20inexistente   (sala inexistente)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":0,"paginas":0}
+    datos (0): 
+    ¿200, datos vacío, total 0, paginas 0? sí
+
+[76] GET http://localhost:3000/api/reservas?pagina=0   (pagina=0)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[77] GET http://localhost:3000/api/reservas?pagina=1.5   (pagina=1.5)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[78] GET http://localhost:3000/api/reservas?limite=21   (limite=21)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El límite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[79] GET http://localhost:3000/api/reservas?pagina=1&pagina=2   (dos filas pagina activas)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Enviar una sola página."}
+    ¿Responde 400 en JSON? sí
+
+[80] GET http://localhost:3000/api/reservas?limite=1&limite=2   (dos filas limite activas)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Enviar un solo límite."}
+    ¿Responde 400 en JSON? sí
+
+[81] GET http://localhost:3000/api/reservas?sala=   (sala vacía)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[82] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&sala=Sala%20Sur   (sala repetida)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El texto de sala debe tener contenido."}
+    ¿Responde 400 en JSON? sí
+
+[83] GET http://localhost:3000/api/reservas?orden=otro   (orden=otro)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Orden no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[84] GET http://localhost:3000/api/reservas?select=email   (select=email: el cliente no elige campos)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+==============================================================================
+G. Bordes de pagina y limite, con el código final
+==============================================================================
+
+[85] GET http://localhost:3000/api/reservas?pagina=-1   (pagina negativa)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[86] GET http://localhost:3000/api/reservas?pagina=1001   (pagina=1001, fuera de rango)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[87] GET http://localhost:3000/api/reservas?pagina=abc   (pagina=abc (NaN))
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[88] GET http://localhost:3000/api/reservas?pagina=   (pagina vacía (Number da 0))
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"La página debe ser un entero entre 1 y 1000."}
+    ¿Responde 400 en JSON? sí
+
+[89] GET http://localhost:3000/api/reservas?limite=0   (limite=0)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El límite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[90] GET http://localhost:3000/api/reservas?limite=2.5   (limite=2.5)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El límite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[91] GET http://localhost:3000/api/reservas?limite=   (limite vacío)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El límite debe ser un entero entre 1 y 20."}
+    ¿Responde 400 en JSON? sí
+
+[92] GET http://localhost:3000/api/reservas?pagina=1000&limite=20   (topes admitidos: pagina 1000 y limite 20)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1000,"limite":20,"total":6,"paginas":1}
+    datos (0): 
+    ¿200 con datos vacío y pagina sin ajustar? sí
+
+[93] GET http://localhost:3000/api/reservas?limite=20   (limite=20: entran las seis)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":20,"total":6,"paginas":1}
+    datos (6): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Seis reservas y una sola página? sí
+
+[94] GET http://localhost:3000/api/reservas?pagina=1&limite=2   (recorrido completo, pagina 1)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":2,"total":6,"paginas":3}
+    datos (2): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1)
+
+[95] GET http://localhost:3000/api/reservas?pagina=2&limite=2   (recorrido completo, pagina 2)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":2,"limite":2,"total":6,"paginas":3}
+    datos (2): 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+
+[96] GET http://localhost:3000/api/reservas?pagina=3&limite=2   (recorrido completo, pagina 3)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":3,"limite":2,"total":6,"paginas":3}
+    datos (2): 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Las tres páginas cubren las seis reservas, sin repetir? sí
+
+[97] GET http://localhost:3000/api/reservas?pagina=1e2   (pagina=1e2: Number lo convierte en 100, entero y en rango)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":100,"limite":2,"total":6,"paginas":3}
+    datos (0): 
+    ¿200 con pagina 100 y datos vacío (comportamiento de Number)? sí
+
+[98] GET http://localhost:3000/api/reservas?sala%5B%24ne%5D=x   (sala[$ne]=x: un operador no llega a MongoDB)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+
+[99] GET http://localhost:3000/api/reservas?__proto__=x   (__proto__=x)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Parámetro no permitido."}
+    ¿Responde 400 en JSON? sí
+    ¿Consultas y rechazos no escribieron nada? sí
+    ¿Coincide con el listado anterior? sí
+
+==============================================================================
+H. CRUD heredado sobre una reserva de ejercicio (se crea una séptima y se elimina)
+==============================================================================
+
+[100] POST http://localhost:3000/api/reservas   (reserva de ejercicio)
+    Content-Type: application/json
+    Body: {"estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":2}
+    Estado: 201   Content-Type respuesta: application/json
+    Location: /api/reservas/6af22b67cc66d807eb632ccb
+    Respuesta: {"id":"6af22b67cc66d807eb632ccb","estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 201, Location y pendiente? sí
+
+[101] GET http://localhost:3000/api/reservas?limite=1   (el total registra el nuevo documento)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":1,"total":7,"paginas":7}
+    datos (1): 987b Ana Ejemplo (2)
+    ¿Total 7, paginas 7? sí
+
+[102] PUT http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (reemplazo completo)
+    Content-Type: application/json
+    Body: {"estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":4,"estado":"confirmada"}
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22b67cc66d807eb632ccb","estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":4,"estado":"confirmada"}
+    ¿Responde 200, mismo id y confirmada? sí
+
+[103] PUT http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (PUT incompleto, sin estado)
+    Content-Type: application/json
+    Body: {"estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":4}
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Revisá los campos de la actualización.","campos":["estado"]}
+    ¿Responde 400 con campos estado? sí
+
+[104] PATCH http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (cambio parcial)
+    Content-Type: application/json
+    Body: {"personas":3}
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22b67cc66d807eb632ccb","estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":3,"estado":"confirmada"}
+    ¿Responde 200, personas 3 y estado conservado? sí
+
+[105] PATCH http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (PATCH con operador)
+    Content-Type: application/json
+    Body: {"$set":{"personas":1}}
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"Revisá los campos de la actualización.","campos":["$set"]}
+    ¿Responde 400? sí
+
+[106] GET http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (GET de control: los rechazos no cambiaron nada)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22b67cc66d807eb632ccb","estudiante":"Prueba Crud","email":"prueba@example.com","sala":"Sala Sur","fecha":"2026-10-28","turno":"Mañana","personas":3,"estado":"confirmada"}
+    ¿Sigue con personas 3 y confirmada? sí
+
+[107] DELETE http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (eliminar la reserva de ejercicio)
+    Estado: 204   Content-Type respuesta: (sin Content-Type)
+    ¿Responde 204 sin cuerpo? sí
+
+[108] GET http://localhost:3000/api/reservas/6af22b67cc66d807eb632ccb   (GET posterior)
+    Estado: 404   Content-Type respuesta: application/json
+    Respuesta: {"error":"Reserva no encontrada."}
+    ¿Responde 404? sí
+
+[109] GET http://localhost:3000/api/reservas/abc   (GET individual con ID mal formado)
+    Estado: 400   Content-Type respuesta: application/json
+    Respuesta: {"error":"El identificador debe tener 24 caracteres hexadecimales.","campos":[]}
+    ¿Responde 400? sí
+
+[110] GET http://localhost:3000/api/reservas?limite=1   (volvió a las seis)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":1,"total":6,"paginas":6}
+    datos (1): 987b Ana Ejemplo (2)
+    ¿Total 6? sí
+
+==============================================================================
+I. Sitio HTML y /estado: contratos conservados
+==============================================================================
+
+[111] GET http://localhost:3000/   (inicio)
+    Estado: 200   Content-Type respuesta: text/html
+    ¿Responde 200 HTML? sí
+
+[112] GET http://localhost:3000/css/estilos.css   (CSS)
+    Estado: 200   Content-Type respuesta: text/css
+    ¿Responde 200? sí
+
+[113] GET http://localhost:3000/reservas   (listado HTML)
+    Estado: 200   Content-Type respuesta: text/html
+    ¿Muestra las seis, sin paginar? sí
+
+[114] GET http://localhost:3000/reservas/nueva   (formulario)
+    Estado: 200   Content-Type respuesta: text/html
+    ¿Responde 200? sí
+
+[115] GET http://localhost:3000/reservas/6af22ad6457484bf15b9987b   (detalle HTML)
+    Estado: 200   Content-Type respuesta: text/html
+    ¿Responde 200 y muestra a Ana? sí
+
+[116] GET http://localhost:3000/no-existe   (ruta inexistente)
+    Estado: 404   Content-Type respuesta: text/html
+    ¿Responde 404 HTML? sí
+
+[117] GET http://localhost:3000/api/no-existe   (ruta API inexistente)
+    Estado: 404   Content-Type respuesta: application/json
+    Respuesta: {"error":"Ruta no encontrada."}
+    ¿Responde 404 JSON? sí
+
+[118] POST http://localhost:3000/reservas   (formulario inválido, 9 personas)
+    Content-Type: application/x-www-form-urlencoded
+    Body: estudiante=Formu+Laria&email=formu%40example.com&sala=Sala+Sur&fecha=2026-10-28&turno=Ma%C3%B1ana&personas=9
+    Estado: 400   Content-Type respuesta: text/html
+    ¿Responde 400 y conserva los valores? sí
+
+[119] GET http://localhost:3000/api/reservas?limite=1   (el formulario inválido no escribió)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":1,"total":6,"paginas":6}
+    datos (1): 987b Ana Ejemplo (2)
+    ¿Total 6? sí
+
+[120] POST http://localhost:3000/reservas   (formulario válido)
+    Content-Type: application/x-www-form-urlencoded
+    Body: estudiante=Formu+Laria&email=formu%40example.com&sala=Sala+Sur&fecha=2026-10-28&turno=Ma%C3%B1ana&personas=2
+    Estado: 302   Content-Type respuesta: text/plain
+    Location: /reservas
+    ¿Responde 302 a /reservas? sí
+
+[121] GET http://localhost:3000/api/reservas?limite=20   (encontrar la reserva del formulario)
+    Estado: 200   Content-Type respuesta: application/json
+    ¿Total 7 y aparece la del formulario? sí
+
+[122] GET http://localhost:3000/estado   (/estado acompaña la escritura)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"servicio":"activo","reservas":7,"solicitudId":"BIB-0054"}
+    ¿/estado informa 7? sí
+
+[123] DELETE http://localhost:3000/api/reservas/6af22b68cc66d807eb632ccc   (eliminar la reserva de ejercicio del formulario)
+    Estado: 204   Content-Type respuesta: (sin Content-Type)
+    ¿Responde 204? sí
+
+[124] GET http://localhost:3000/estado   (/estado vuelve al total global)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"servicio":"activo","reservas":6,"solicitudId":"BIB-0056"}
+    ¿/estado informa 6? sí
+    ¿Las seis reservas iniciales quedaron idénticas? sí
+
+==============================================================================
+J. Cierre ordenado y reinicio con la misma base
+==============================================================================
+    (se dispara el manejador real de SIGINT de src/index.js; en Windows no se
+    puede enviar Ctrl+C a otro proceso sin compartir la consola)
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+    consola> Aplicación disponible en http://localhost:3000
+
+[125] GET http://localhost:3000/api/reservas/6af22ad6457484bf15b9987b   (mismo ID después de reiniciar, sin repetir POST)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"id":"6af22ad6457484bf15b9987b","estudiante":"Ana Ejemplo","email":"ana@example.com","sala":"Sala Norte","fecha":"2026-10-28","turno":"Mañana","personas":2,"estado":"pendiente"}
+    ¿Responde 200 con el mismo ID? sí
+
+[126] GET http://localhost:3000/api/reservas?limite=20   (listado después de reiniciar)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":1,"limite":20,"total":6,"paginas":1}
+    datos (6): 987b Ana Ejemplo (2) | 987c Bruno Ejemplo (1) | 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3) | 987f Elena Ejemplo (1) | 9880 Fabian Ejemplo (4)
+    ¿Mismas seis reservas que antes de apagar, sin duplicar? sí
+    ¿Dos lecturas seguidas devuelven lo mismo? sí
+
+[127] GET http://localhost:3000/estado   (/estado después de reiniciar)
+    Estado: 200   Content-Type respuesta: application/json
+    Respuesta: {"servicio":"activo","reservas":6,"solicitudId":"BIB-0004"}
+    ¿/estado informa 6? sí
+
+[128] GET http://localhost:3000/api/reservas?sala=Sala%20Norte&orden=personas-asc&pagina=2&limite=2   (consulta paginada después de reiniciar)
+    Estado: 200   Content-Type respuesta: application/json
+    Metadatos: {"pagina":2,"limite":2,"total":4,"paginas":2}
+    datos (2): 987d Carla Ejemplo (2) | 987e Diego Ejemplo (3)
+    ¿Total 4, paginas 2 y personas 2 y 3? sí
+    consola> Cerrando el servidor...
+    consola> Conexión con MongoDB cerrada.
+    consola> (proceso terminado con código 0)
+
+==============================================================================
+K. Consulta directa a la colección (equivalente a Data Explorer) y proyección de consultar
+==============================================================================
+    Solo lectura. Con mongoose debug se ve la consulta que llega a MongoDB para
+    consultar("Sala Norte", "personas-asc", 2, 2).
+    Base: reservas_salas_u10
+    Colección: reservas
+    Documentos guardados: 6
+    Tipo de _id: ObjectId
+    Campos guardados en un documento: _id, estudiante, email, sala, fecha, turno, personas, estado, __v
+    Consulta a MongoDB -> reservas.countDocuments: [{"sala":"Sala Norte"},{}]
+    Consulta a MongoDB -> reservas.find: [{"sala":"Sala Norte"},{"sort":{"personas":1,"_id":1},"skip":2,"limit":2,"projection":{"estudiante":1,"email":1,"sala":1,"fecha":1,"turno":1,"personas":1,"estado":1}}]
+    Claves de cada reserva en la respuesta: id, estudiante, email, sala, fecha, turno, personas, estado
+    Metadatos: pagina 2, limite 2, total 4, paginas 2
+    ¿Los documentos siguen idénticos después de consultar (incluido __v)? sí
+
+==============================================================================
+L. Fallo inesperado simulado (node scripts/simular-fallo-servicio.js, sin conectar a Atlas)
+==============================================================================
+    GET /api/reservas -> 500 application/json; charset=utf-8 | detalles internos: no
+    GET /api/reservas/000000000000000000000000 -> 500 application/json; charset=utf-8 | detalles internos: no
+    POST /api/reservas -> 500 application/json; charset=utf-8 | detalles internos: no
+    PUT /api/reservas/000000000000000000000000 -> 500 application/json; charset=utf-8 | detalles internos: no
+    PATCH /api/reservas/000000000000000000000000 -> 500 application/json; charset=utf-8 | detalles internos: no
+    DELETE /api/reservas/000000000000000000000000 -> 500 application/json; charset=utf-8 | detalles internos: no
+    GET /estado -> 500 application/json; charset=utf-8 | detalles internos: no
+    GET /reservas -> 500 text/html; charset=utf-8 | detalles internos: no
+
+==============================================================================
+M. Colección Postman ejecutada con Newman (carpetas 2 a 8, sin repetir la carga)
+==============================================================================
+    |                requests |                34 |                0 |
+    |            test-scripts |                34 |                0 |
+    |              assertions |                94 |                0 |
+    La carpeta 7 crea y elimina su propia reserva de ejercicio: la base vuelve a seis.
